@@ -1,4 +1,5 @@
 let cardSection = document.querySelector('#scripture-list');
+let startButton = document.querySelector(".start-button");
 const BASE = "https://openscriptureapi.org/api/scriptures/v1/lds/en";
 let level = 0;
 
@@ -135,10 +136,12 @@ function homePage(){
     document.querySelector("#starting-page").innerHTML = startingHtml;
 }
 
-document.querySelector(".start-button").addEventListener('click', (event) =>{
-    console.log("you clicked")
-    document.querySelector("#starting-page").replaceChildren();
-    initialDisplay();
-})
+if(startButton){
+    startButton.addEventListener('click', (event) =>{
+        console.log("you clicked")
+        document.querySelector("#starting-page").replaceChildren();
+        initialDisplay();
+    })
+}
 
 
