@@ -133,13 +133,12 @@ function homePage(){
         <img class="jesus-img" src="images/jesus.svg" alt="Picture of Jesus with His arms stretched out">
         <button class="start-button" type="button">Start Studying!</button>
     `
+    document.querySelector("#starting-page").innerHTML = startingHtml;
     document.querySelector(".start-button").addEventListener('click', (event) =>{
         console.log("you clicked")
         document.querySelector("#starting-page").replaceChildren();
         initialDisplay();
     })
-    document.querySelector("#starting-page").innerHTML = startingHtml;
-
     level = 0;
 }
 
