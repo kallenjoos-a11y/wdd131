@@ -1,0 +1,84 @@
+body{
+    background-color: #F3F0E8;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+header {
+    background-color: #8B635C;
+    padding: 0;
+}
+
+.header-img{
+    display: block;
+    margin-inline: auto;
+    height: 100px;
+}
+
+.jesus-img{
+    display: block;
+    max-height: 500px;
+    margin-inline: auto;
+}
+
+#scripture-list{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 2rem 1rem;
+}
+
+.scripture-card {
+    width: min(100%, 420px);
+    padding: 1.25rem 1.5rem;
+    background-color: #263B53;
+    color: #F3F0E8;
+    border: 2px solid #8B635C;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+    font: Lato;
+}
+
+#side-references { 
+    display: none; 
+}
+
+#side-references.is-open { 
+    display: block; 
+    position: fixed; 
+    top: 100px;          
+    right: 0px;         
+    z-index: 10;   
+    width: 40%; 
+    margin-right: auto; 
+    
+    background-color: #38564A;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.scripture-card h3 {
+    margin: 0;
+}
+
+footer {
+    background-color: #8B635C;
+    padding: 0;
+    height: 100px;
+}
+
+@media screen and (max-width: 300px){
+    .header-img{
+        width: 105%;
+    }
+}
+
