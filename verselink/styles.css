@@ -21,6 +21,13 @@ header {
     height: 100px;
 }
 
+h1{
+    color: #38564A;
+    font-family: "Libre Baskerville", Georgia, serif;
+    text-align: center;
+    font-size: 2em;
+}
+
 .jesus-img{
     display: block;
     max-height: 500px;
@@ -35,7 +42,7 @@ header {
     padding: 2rem 1rem;
 }
 
-.scripture-card {
+button {
     width: min(100%, 420px);
     padding: 1.25rem 1.5rem;
     background-color: #263B53;
@@ -45,6 +52,11 @@ header {
     cursor: pointer;
     text-align: center;
     font: Lato;
+}
+
+.start-button{
+    display: block;
+    margin: 0 auto;
 }
 
 #side-references { 
@@ -79,6 +91,9 @@ footer {
 @media screen and (max-width: 300px){
     .header-img{
         width: 105%;
+    }
+    h1{
+        font-size: 1em;
     }
 }
 

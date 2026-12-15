@@ -5,6 +5,8 @@ let level = 0;
 const referenceType = {
     scripture: { getBook: data => data.book, getChapters: data => [data.chapters[0].start, data.chapters[0].end], getVerses: data => [data.chapters[0].verses[0].start, data.chapters[0].verses[0].end], reference: data => `${BASE}/book/${data.book}/${data.chapters[0].start}/${data.chapters[0].verses[0].start}`, name: "Hi dawg"}
 }
+
+// I did get AI's help on how to iterate through the API well
 const levels = [
   { getList: data => data.volumes,        label: v => v.title,                    next: v => `${BASE}/volume/${v._id}` },
   { getList: data => data.books,          label: b => b.title,                    next: b => `${BASE}/book/${b._id}`},
@@ -105,6 +107,13 @@ async function displayReferences(clickedCard) {
     }
 }
 
+homePage();
+
+document.querySelector(".header-img").addEventListener('click', () => {
+    cardSection.replaceChildren();
+    homePage();
+});
+
 cardSection.addEventListener('click', async (event) => {
   const clickedCard = event.target.closest('.scripture-card');
   if (!clickedCard) return;
@@ -117,9 +126,19 @@ cardSection.addEventListener('click', async (event) => {
   display(nextEndpoint);
 });
 
+function homePage(){
+    let startingHtml = `
+        <h1>Welcome to VerseLink! Click below to start studying!"</h1>
+        <img class="jesus-img" src="images/jesus.svg" alt="Picture of Jesus with His arms stretched out">
+        <button class="start-button" type="button">Start Studying!</button>
+    `
+    document.querySelector("#starting-page").innerHTML = startingHtml;
+}
+
 document.querySelector(".start-button").addEventListener('click', (event) =>{
     console.log("you clicked")
     document.querySelector("#starting-page").replaceChildren();
     initialDisplay();
 })
+
 
