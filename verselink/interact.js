@@ -1,5 +1,5 @@
 let cardSection = document.querySelector('#scripture-list');
-let startButton = document.querySelector(".start-button");
+
 const BASE = "https://openscriptureapi.org/api/scriptures/v1/lds/en";
 let level = 0;
 
@@ -129,19 +129,18 @@ cardSection.addEventListener('click', async (event) => {
 
 function homePage(){
     let startingHtml = `
-        <h1>Welcome to VerseLink! Click below to start studying!"</h1>
+        <h1>Welcome to VerseLink! Click below to start studying!</h1>
         <img class="jesus-img" src="images/jesus.svg" alt="Picture of Jesus with His arms stretched out">
         <button class="start-button" type="button">Start Studying!</button>
     `
-    document.querySelector("#starting-page").innerHTML = startingHtml;
-}
-
-if(startButton){
-    startButton.addEventListener('click', (event) =>{
+    document.querySelector(".start-button").addEventListener('click', (event) =>{
         console.log("you clicked")
         document.querySelector("#starting-page").replaceChildren();
         initialDisplay();
     })
+    document.querySelector("#starting-page").innerHTML = startingHtml;
+
+    level = 0;
 }
 
 
